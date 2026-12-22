@@ -1,0 +1,10 @@
+*.sqlite*
+*.kontur.json
+*.zip
+__pycache__/
+.env*
+.venv/
+06_releases/
+04_app/[1-4].jpg
+04_app/5.png
+05_tests/gl.png

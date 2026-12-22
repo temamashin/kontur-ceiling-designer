@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+04_app/three.js linguist-vendored

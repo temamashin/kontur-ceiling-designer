@@ -1,0 +1,270 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Контур · Замеры потолка</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f5;color:#163441;font:16px/1.45 system-ui}main{max-width:1180px;margin:auto;padding:22px}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:25px}h2{font-size:17px;margin:0 0 12px}small,p{color:#516876;font-size:14px}button,.pick,input{padding:10px;border:1px solid #cbd9df;border-radius:10px;color:inherit;background:white;font:inherit;cursor:pointer}button:hover,button.active{border-color:#008876;color:#007563}.pick{background:#087868;color:white;padding:11px 22px}section{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}article{padding:18px;background:white;border-radius:18px;min-width:0}svg{display:block;width:100%;aspect-ratio:1.46;border-radius:10px;background:#f8fafb}#plan{background-color:#10374a;background-image:radial-gradient(#315465 1px,transparent 1px);background-size:18px 18px}#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}input{width:100%;margin-top:5px}input:invalid{border-color:#bd5137}footer{margin-top:14px;justify-content:space-around;font-size:20px}#status{color:#995119}label{font-weight:600}#photo{display:none}
+@media(max-width:720px){section{display:block}main{padding:12px}article{margin-bottom:12px;padding:12px}button{font-size:14px}h1{margin:8px 0}header{margin-bottom:14px}}
+
+#plan [data-wall]{cursor:pointer}#fields label{padding:7px;border-radius:12px}#fields label:focus-within{background:#ffdfaa}
+#volume{max-height:490px;background:radial-gradient(ellipse at center,#36596a,#102a39);touch-action:none;cursor:grab}
+#height{width:125px;margin:0 12px}#light{width:auto}#angle{width:180px}#result{font-weight:700;white-space:pre-wrap}
+#volumeBox{margin-top:16px}#volumeBox header{margin-bottom:14px}#volumeBox label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#studio{margin-top:16px;background:#102e3b;color:white}
+#studio small,#studio p{color:#b6d2d9}
+#controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:14px;margin:16px 0}
+#controls label{font-size:14px;color:#c7e2e5}
+#controls select{display:block;width:100%;margin-top:6px;border-radius:9px;padding:10px;font:inherit;color:white;background:#224757;border:1px solid #51717b}
+#controls input{accent-color:#69e5ca;padding:0}
+#room{display:block;width:100%;aspect-ratio:16/9;touch-action:none;cursor:grab;border-radius:12px;background:#1a4353}
+#room:active{cursor:grabbing}#map{width:140px;height:108px;cursor:crosshair;background:#234553}
+#studio button{font-size:14px;background:#b1f1dc}#studio footer{justify-content:space-between;font-size:15px}
+#studio h2{margin:0}#studio[hidden]{display:none}
+@media(max-width:600px){#controls{grid-template-columns:1fr 1fr}#room{aspect-ratio:1.02}#map{width:110px}}
+
+[hidden]{display:none!important}
+main{max-width:1450px}#desk{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;margin-top:16px}
+#desk article{margin:0 0 12px;padding:16px}#desk aside{min-width:0}
+#desk aside article{padding:14px}#desk aside button,#tabs button{font-size:14px;padding:9px}
+#desk input{padding:8px}#desk select{padding:9px;border-radius:9px;max-width:100%;font-size:15px}
+#desk #fields{grid-template-columns:1fr 1fr;gap:0;max-height:300px;overflow:auto}
+#fields label{font-size:13px}#fields input{font-size:16px}
+#tools,.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}
+#tools button:first-child{grid-column:span 2}
+.chosen{background:#086f62!important;color:white!important}
+#tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+#plan{touch-action:none}#plan [data-item]{cursor:move}#tip{color:#855413;font-size:14px;min-height:20px}
+.bill{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #dfe9ea;padding:14px 0}
+#wallOptions{margin:12px 0}#properties{margin:10px 0}#properties input{max-width:115px}
+#desk #volumeBox header,#desk #strip,#desk #lamps{display:none}
+#desk #height{width:100%;margin:6px 0}#desk summary{cursor:pointer;font-weight:600}
+#desk #volumeBox,#desk #studio{margin-top:0}
+#desk #planPane{padding:14px}#result{font-size:18px}
+@media(max-width:850px){#desk{display:flex;flex-direction:column-reverse}#desk #fields{grid-template-columns:repeat(3,1fr)}#desk article{padding:10px}#desk #tools{grid-template-columns:repeat(3,1fr)}#tools button:first-child{grid-column:auto}#desk #planPane{padding:4px}#desk #plan{border-radius:8px}}
+
+.pad{display:grid;grid-template-columns:48px 86px 48px;justify-content:center;gap:4px;margin:10px 0}
+#desk .pad button{font-size:21px;padding:5px;min-height:42px}
+.pad button:first-child,.pad button:last-child{grid-column:2}
+.pad button:nth-child(2){grid-column:1}
+.pad button:active{background:#087868;color:white}
+#properties small{display:block}
+#plan [data-handle]{cursor:crosshair}
+#gridPreview{font-weight:600;color:#087868}
+
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.bar input,.bar select,.sheet input,.sheet select{width:auto;max-width:100%;margin:0;padding:8px;border:1px solid #cbd9df;border-radius:8px;font:inherit}
+.bar input{width:165px}.bar select{max-width:245px}
+#projectBar{padding:10px 15px;margin-bottom:12px}
+#projectBar button,.sheet button{font-size:14px}
+.primary{background:#087868;color:white}.primary:hover{color:white;background:#115f54}
+#msg{color:#12675a;font-size:14px}#msg.bad,.bad{color:#ab4221}
+.sheet{max-width:min(96vw,920px);width:920px;border:none;border-radius:18px;color:#153646;padding:22px}
+.sheet::backdrop{background:#102e3b99}
+.sheet table{width:100%;border-collapse:collapse;font-size:14px}
+.sheet th,.sheet td{padding:7px;text-align:left;border-bottom:1px solid #dde7e9}
+.sheet td:last-child,.sheet th:last-child{text-align:right}
+.sheet input[type=number]{width:100px}
+.sheet input[type=text]{width:100%;min-width:160px}
+.flow{overflow:auto}.sheet h3{margin:18px 0 6px}
+#openList button{padding:5px}#openList p{display:flex;gap:6px;align-items:center}
+#portals button{color:#0e3c3a;background:#ffe5a7}
+#walk button{font-size:19px;min-width:40px}
+#holeForm label{display:flex;flex-direction:column;gap:4px;font-size:14px}
+#holeForm input{width:128px}
+#holeError{color:#ab4221}
+#projectBar summary{cursor:pointer}
+
+#topbar{display:flex;align-items:center;gap:12px;padding:8px 0;justify-content:flex-start}
+#topbar strong{font-size:22px;white-space:nowrap}#actions{display:flex;gap:8px;margin-left:auto}
+#topbar #title{width:min(270px,28vw);margin:0;border-color:transparent;background:transparent;font-size:17px}
+#topbar #title:hover,#topbar #title:focus{border-color:#b9c9d1;background:white}
+#actions>*{font-size:15px;line-height:1.4;padding:10px 15px;white-space:nowrap}
+#topbar .pick{background:white;color:#086f62;border:1px solid #b2cfc8;border-radius:10px;cursor:pointer}
+#sheet{max-width:min(760px,94vw)}#newForm label{display:grid;gap:6px}#newForm input{width:128px}
+#sheet summary{cursor:pointer;margin-top:18px}#msg:empty{display:none}
+#desk{margin-top:10px}#desk #tabs{gap:4px}#desk #tabs button{padding:10px 18px}
+#desk #tabs .chosen{background:#163d4b!important}#plan{max-height:68vh}
+@media(max-width:780px){#actions{width:100%;margin:0}#actions>*{flex:1;padding:9px 5px;text-align:center;font-size:14px}#topbar #title{flex:1}#desk #tabs button{padding:8px;flex:auto}}
+
+#openingControls{display:flex;gap:16px;margin-top:12px}
+#openingControls input{width:auto;margin:0;accent-color:#087868}
+#plan [data-opening]{cursor:grab}
+#sheet .transfer{border-block:1px solid #dae4e6;padding:12px 0}
+#sheet .transfer h3{margin:0 0 6px}
+#projectFile{display:none}
+#projects{max-width:100%;flex:1}
+#sheet #openProject{background:#087868;color:white}
+</style>
+<main>
+<header id="topbar"><strong>◩　Контур</strong><input id="title" maxlength="80" aria-label="Название проекта" placeholder="Название комнаты">
+<div id="actions"><button id="manage">Проекты</button><label class="pick">Загрузить фото<input type="file" accept="image/*" id="photo"></label><button id="saveProject" class="primary">Сохранить</button></div></header>
+<div id="msg" role="status"></div>
+<dialog class="sheet" id="sheet"><header><h2>Проекты</h2><button id="closeSheet">Закрыть</button></header>
+<h3>На этом компьютере</h3><div class="bar"><select id="projects" aria-label="Сохранённые проекты"></select><button id="openProject">Открыть</button><button id="copyProject">Сохранить копию</button></div>
+<p id="legacyNote"></p>
+<div class="transfer"><h3>Перенести проект</h3><div class="bar"><button id="exportFile">Скачать .kontur.json</button><button id="importFile">Открыть из файла</button><input id="projectFile" type="file" accept=".json,application/json"></div>
+<p>Файл содержит план, освещение, проёмы и исходное фото, если оно загружено. Открой его в «Контуре» и нажми «Сохранить», чтобы добавить в список.</p>
+<p id="fileError" class="bad" role="alert"></p></div>
+<h3>Создать комнату</h3>
+<form id="newForm"><div class="bar"><label>Ширина, мм<input id="newW" type="number" min="1" max="99999" required value="4200"></label>
+<label>Длина, мм<input id="newD" type="number" min="1" max="99999" required value="3500"></label>
+<label>Высота, мм<input id="newH" type="number" min="1" max="99999" required value="2700"></label>
+<button class="primary">Создать</button></div></form>
+<details><summary>Примеры эскизов</summary><nav><button>Прямоугольник</button><button>Г-образная</button><button>С нишей</button><button>Без размера</button><button>Косые стены</button></nav></details>
+</dialog>
+<div id="desk"><aside>
+<article><label>Высота потолка, мм <input id="height" type="number" step="1" min="1" max="99999" placeholder="Напр. 2700"></label><div id="editTools">
+<div id="wallOptions" hidden><b id="wallNum"></b><select id="wallType" aria-label="Профиль стены"><option value="0">Стандартный</option><option value="1">Теневой</option><option value="2">Парящий</option><option value="3">Скрытый карниз</option></select><div id="openingControls"><label><input id="hasWindow" type="checkbox"> Окно</label><label><input id="hasDoor" type="checkbox"> Дверь</label></div><p id="openingTip"></p></div>
+<div id="panel" hidden><p id="draftInfo" style="background:#fff0d4;padding:10px;border-radius:10px;color:#76480d">Черновик. Можно расставлять свет. Координаты и отступы приблизительные. После ввода размеров проверь расположение.</p><div id="tools"><button data-tool="-1">Выбор и профили</button><button data-tool="0">⊙ Светильник</button><button data-tool="1">✧ Люстра</button><button data-tool="2">╱ Световая линия</button><button data-tool="3">━ Трек</button><button data-tool="4">↔ Рулетка</button></div>
+<label id="catalogLabel" hidden>Вариант для установки<select id="catalog" style="width:100%;margin:6px 0"></select></label>
+<p id="guide"></p><div id="properties"></div>
+</div>
+<p><button id="back">↶ Отменить правку</button></p></div></article><article><h2>Длины стен · мм</h2><label><input id="rect" type="checkbox" style="width:auto"> Подтверждаю, что все углы прямые</label><p>Для косых стен нужны дополнительные замеры углов или диагоналей. Пока показываем их по рисунку.</p><p>Нажми на размер или стену на плане, чтобы изменить длину.</p><div id="fields"></div><small>Фото сохраняется на компьютере вместе с проектом.</small></article></aside>
+<div style="min-width:0"><div id="tabs"><button data-id="source">Эскиз</button><button data-id="plan">2D · План</button><button data-id="volume">Объём</button><button data-id="studio">3D · Изнутри</button></div><article id="sourcePane"><h2>Эскиз</h2><p id="readError"></p><svg id="source" style="touch-action:manipulation"></svg>
+<button id="trace">Обвести вручную</button> <button id="undo" hidden>Шаг назад</button> <button id="finish" hidden>Замкнуть</button>
+<p>Один контур. Если форма определилась неверно, обведи углы по порядку на снимке. Подписывай длины в мм у середины стен.</p></article><article id="planPane"><h2>Чертёж по размерам</h2><div id="tip"></div><svg id="plan" viewBox="0 0 720 490"></svg><footer id="result"></footer><p id="status" role="status"></p></article><div id="volumePane"><article id="volumeBox"><h2>Объём комнаты</h2>
+<header><span></span>
+<label><input id="light" type="checkbox" checked> Подсветка по периметру</label></header>
+<svg id="volume" viewBox="0 0 720 490"></svg><footer><label>Поворот <input id="angle" type="range" min="-180" max="180" value="-32"></label><small>Потяни модель в сторону</small></footer>
+<p id="note"></p></article></div><div id="studioPane"><p id="needHeight">Укажи высоту потолка для просмотра.</p><article id="studio" hidden>
+<header><h2>Вид из комнаты</h2><button id="saveImage">Сохранить PNG</button></header>
+<p id="mode"></p>
+<div class="bar" id="walk"><button data-w="1,0">↑</button><button data-w="0,-1">←</button><button data-w="-1,0">↓</button><button data-w="0,1">→</button><small>Ходьба · W A S D. Поворот · мышь или палец</small></div>
+<div class="bar" id="portals" hidden></div><canvas id="room"  aria-label="Перспектива комнаты. Для поворота используй стрелки" tabindex="0"></canvas>
+<small id="engineState" role="status"></small><div id="controls">
+<label>Время суток<select id="daylight"><option>День</option><option>Закат</option><option>Ночь</option></select></label>
+<label>Интерьер<select id="decor"><option>Гостиная</option><option>Только шторы</option><option>Без декора</option></select></label>
+<label>Режим 3D<select id="engine"><option>Объёмный · WebGL</option><option>Упрощённый</option></select></label>
+<label>Полотно<select id="finishType"><option>Белое матовое</option><option>Сатин</option><option>Глянец</option><option>Графит</option></select></label>
+<label hidden>Освещение<select id="lamps"><option>Светильники</option><option>Световые линии</option><option>Без светильников</option></select></label>
+<label>Температура<select id="kelvin"><option>Тёплый · 3000 К</option><option>Дневной · 4000 К</option><option>Холодный · 6000 К</option></select></label>
+<label>Стены<select id="paint"><option>Песочный</option><option>Шалфей</option><option>Серый</option><option>Терракота</option></select></label>
+<label>Яркость <input id="power" type="range" min="0" max="100" value="75"></label>
+<label>Угол обзора <output id="degrees">105°</output> <input id="fov" type="range" min="48" max="135" value="105"></label>
+</div>
+<footer><svg id="map" viewBox="0 0 180 140"></svg>
+<div><label hidden><input id="strip" type="checkbox" checked style="width:auto"> Подсветка по периметру</label>
+<p>Потяни изображение для поворота.<br>Нажми на мини-план, чтобы переместиться.</p></div>
+<button id="resetCam">Вернуть камеру</button></footer>
+<small>Свет показан условно. Форма и габариты условные. Расход материалов смотри в ведомости.</small>
+</article></div><article id="materialsPane" hidden></article></div></div></main>
+<script src="/editor.js"></script><script src="/three.js"></script><script src="/studio.js"></script><script src="/interior.js"></script><script src="/drawing.js"></script><script>
+function geometry(dirs,values){
+ let x=0,y=0,area=0,perimeter=0,points=[];
+ for(const [i,d] of dirs.entries()){
+  let n=Number(values[i]);
+  if(!Number.isInteger(n)||n<=0||n>99999)return {error:'Укажи длину стены '+(i+1)+' в целых мм.'};
+  points.push([x,y]);
+  let [dx,dy]={R:[n,0],L:[-n,0],U:[0,-n],D:[0,n]}[d];
+  area+=x*dy-y*dx;x+=dx;y+=dy;perimeter+=n;
+ }
+ if(x||y)return {error:'Контур не замкнулся. Расхождение по горизонтали '+Math.abs(x)+' мм, по вертикали '+Math.abs(y)+' мм.'};
+ const edges=points.map((a,i)=>[a,points[(i+1)%points.length]]);
+ for(let i=0;i<edges.length;i++)for(let j=i+1;j<edges.length;j++){
+  const [a,b]=edges[i], [c,d]=edges[j];
+  if(j===i+1||i===0&&j===edges.length-1){
+   if((a[0]===b[0])===(c[0]===d[0]))return {error:'Проверь углы контура.'};
+   continue;
+  }
+  if([0,1].every(k=>Math.max(Math.min(a[k],b[k]),Math.min(c[k],d[k]))<=Math.min(Math.max(a[k],b[k]),Math.max(c[k],d[k]))))return {error:'Стены пересекаются. Проверь размеры.'};
+ }
+ return {points,perimeter:perimeter/1000,area:Math.abs(area)/2e6};
+}
+const $=id=>document.getElementById(id);
+let model, url, version=0;
+const label=(x,y,s,color,size)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" fill="'+color+'" font-size="'+size+'" font-weight="600">'+s+'</text>';
+let trace=null,base='';
+function tracing(on){
+ trace=on?[]:null;
+ $('undo').hidden=$('finish').hidden=!on;
+ $('trace').textContent=on?'Отменить обводку':'Обвести вручную';
+}
+function redraw(){
+ $('source').innerHTML=base+'<polyline points="'+trace.join(' ')+'" fill="none" stroke="#008778" stroke-width="5"/>'+trace.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="9" fill="#ee7646"/>').join('');
+}
+$('trace').onclick=()=>{
+ if(!base)return;
+ if(trace){tracing(false);if(model)render(model);else $('source').innerHTML=base;return}
+ tracing(true);redraw();$('status').textContent='Отметь углы по очереди и нажми «Замкнуть».';
+};
+$('source').onclick=e=>{
+ if(!trace)return;
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('source').getScreenCTM().inverse());
+ trace.push([Math.round(p.x),Math.round(p.y)]);redraw();
+};
+$('undo').onclick=()=>{trace.pop();redraw()};
+$('finish').onclick=()=>{
+ if(trace.length<3){$('status').textContent='Нужно хотя бы три угла.';return}
+ if(!layout.canReplace())return;
+ if(typeof flat!=='undefined'&&!flat.replace())return;
+ const points=trace;
+ if(points.reduce((sum,[x,y],i)=>{const [u,v]=points[(i+1)%points.length];return sum+x*v-y*u},0)<0)points.reverse();
+ const dirs=points.map(([x,y],i)=>{
+  const [u,v]=points[(i+1)%points.length],dx=u-x,dy=v-y;
+  if(Math.abs(dy)<.12*Math.abs(dx))return dx>0?'R':'L';
+  if(Math.abs(dx)<.12*Math.abs(dy))return dy>0?'D':'U';
+  return 'X';
+ });
+ const {width,height}=$('source').viewBox.baseVal;
+ tracing(false);render({size:[width,height],points,dirs,values:points.map(()=> '')});layout.tab('plan');
+};
+$('rect').onchange=()=>{if(model)update()};
+async function load(file,index){
+ if(!layout.canReplace())return;
+ if(typeof flat!=='undefined'&&!flat.replace())return;
+ interior.set(null);selected=-1;$('height').value=index===undefined?($('height').value||2700):2700;
+ $('volume').replaceChildren();$('note').textContent=index===undefined?'':'Высота примера 2700 мм';
+ tracing(false);model=null;base='';$('rect').checked=false;
+ const current=++version;layout.reset();$('readError').textContent='';
+ document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===index));
+ for(const id of ['fields','plan','source','result'])$(id).replaceChildren();
+ $('status').textContent='Распознаю эскиз…';
+ try{
+  const blob=typeof file==='string'?await (await fetch(file)).blob():file;
+  if(current!==version)return;
+  URL.revokeObjectURL(url);url=URL.createObjectURL(blob);
+  const image=new Image();image.src=url;await image.decode();if(current!==version)return;
+  const w=1200*image.width/Math.max(image.width,image.height),h=1200*image.height/Math.max(image.width,image.height);
+  $('source').setAttribute('viewBox','0 0 '+w+' '+h);
+  base='<image href="'+url+'" width="'+w+'" height="'+h+'"/>';
+  $('source').innerHTML=base;
+  if(typeof flat!=='undefined')await flat.photo(blob,current);
+  const data=await (await fetch('/read',{method:'POST',headers:{'X-Sketch':'1'},body:blob})).json();
+  if(current!==version)return;
+  if(data.version!=='1.2')throw Error('Запущена прежняя версия распознавания. Открой Start.bat и используй новую вкладку.');
+  if(data.error)throw Error(data.error);
+  if(!trace){render(data,index!==undefined);layout.tab('plan')}
+ }catch(e){if(version===current){$('status').textContent=e.message;$('readError').textContent=e.message}}
+}
+function render(data,demo=false){
+  selected=-1;model=data;$('fields').replaceChildren();
+  $('rect').disabled=model.points.length===3||model.dirs.includes('X');$('rect').checked=demo&&!$('rect').disabled;
+  const [w,h]=model.size;
+  $('source').setAttribute('viewBox','0 0 '+w+' '+h);
+  let markup=base;
+  model.points.forEach(([x,y],i)=>{
+    const [u,v]=model.points[(i+1)%model.points.length];
+    const a=(x+u)/2,b=(y+v)/2;
+    markup+='<circle cx="'+a+'" cy="'+b+'" r="21" fill="#087868"/>'+label(a,b,i+1,'white',26);
+    const row=document.createElement('label'),input=document.createElement('input');
+    row.textContent='Стена '+(i+1)+' '+({R:'→',D:'↓',L:'←',U:'↑',X:'∠'})[model.dirs[i]];
+    input.type='number';input.min=1;input.max=99999;input.required=true;input.placeholder='Уточни';input.value=model.values[i];input.oninput=update;
+    input.onfocus=()=>{selected=i;update()};row.append(input);$('fields').append(row);
+  });
+  $('source').innerHTML=markup;update();
+}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{$('sheet').close();load(i===4?'/5.png':'/'+(i+1)+'.jpg',i)});
+$('photo').onchange=e=>{if(e.target.files.length)load(e.target.files[0],-1);e.target.value=''};
+
+$('height').oninput=$('light').onchange=update;
+$('angle').oninput=()=>{rotation=Number($('angle').value)*Math.PI/180;update()};
+let drag=null;
+$('volume').onpointerdown=e=>{drag=[e.clientX,rotation];$('volume').setPointerCapture(e.pointerId)};
+$('volume').onpointermove=e=>{
+ if(!drag)return;
+ rotation=drag[1]+(e.clientX-drag[0])*.012;
+ $('angle').value=Math.atan2(Math.sin(rotation),Math.cos(rotation))*180/Math.PI;
+ update();
+};
+$('volume').onlostpointercapture=()=>drag=null;
+layout.init();
+</script><script src="/single.js"></script></html>
+
